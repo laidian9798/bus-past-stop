@@ -40,6 +40,12 @@ function checkShape(line: string): void {
   insist(!/[!?;:]/.test(line), "no extra sentence punctuation");
   insist(line.endsWith("so I kept rolling."), "it must end by rolling on");
   insist(line.startsWith("You waved at my windshield"), "open on the wave");
+
+  // A proper sentence opens with a capital, and this excuse needs
+  // enough words to stack its beats without rambling past one breath.
+  insist(/^[A-Z]/.test(line), "the first letter must be capitalised");
+  const words = line.split(" ").length;
+  insist(words >= 20 && words <= 35, `word count out of range: ${words}`);
 }
 
 function checkBeats(line: string): void {
